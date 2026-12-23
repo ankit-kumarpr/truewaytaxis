@@ -218,7 +218,7 @@ export default function FeedbackReport() {
   return (
     <div>
       <PageHeader
-        title="Feedback"
+        title="Complete Feedback"
         subtitle="Enter a lead ID to submit feedback, then review reports with date and type filters."
         actions={
           <div className="flex items-center gap-2">

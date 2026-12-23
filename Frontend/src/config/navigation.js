@@ -17,7 +17,7 @@ export const NAVIGATION = [
   {
     label: 'Leads',
     icon: CalendarDays,
-    permissions: ['leads.view', 'leads.feedback', 'feedback_types.view'],
+    permissions: ['leads.view', 'feedback_types.view'],
     children: [
       { to: '/leads', label: 'All Leads', icon: CalendarDays, permissions: ['leads.view'] },
       {
@@ -33,18 +33,18 @@ export const NAVIGATION = [
         permissions: ['leads.view'],
       },
       {
-        to: '/feedback',
-        label: 'Feedback',
-        icon: MessageSquare,
-        permissions: ['leads.view', 'leads.feedback'],
-      },
-      {
         to: '/feedback-types',
         label: 'Feedback Types',
         icon: MessageSquare,
         permissions: ['feedback_types.view'],
       },
     ],
+  },
+  {
+    to: '/feedback',
+    label: 'Complete Feedback',
+    icon: MessageSquare,
+    permissions: ['leads.view', 'leads.feedback'],
   },
   {
     label: 'Booking',
