@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #6941D9;
+  --color-primary-light: #F4F0FF;
+  --color-primary-hover: #5A36C4;
+  --color-sidebar: #191A3A;
+  --color-sidebar-hover: #24254A;
+  --color-bg: #F5F5FC;
+  --color-card: #FFFFFF;
+  --color-text: #191B35;
+  --color-text-secondary: #3F4158;
+  --color-border: #E9E9F2;
+  --color-surface-muted: #FAFAFC;
+  --color-success: #20B981;
+  --color-success-bg: #ECFDF5;
+  --color-warning: #F59E0B;
+  --color-warning-bg: #FFFBEB;
+  --color-danger: #EF4444;
+  --color-danger-bg: #FEF2F2;
+  --color-info: #3B82F6;
+  --color-info-bg: #EFF6FF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D1D1E0;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B0B0C4;
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+}
+
+/* Utility classes for design system */
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(25, 27, 53, 0.04);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--color-surface-muted);
+}
+
+.btn-danger {
+  background: var(--color-danger);
+  color: white;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #DC2626;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.btn-sm {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.form-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  font-size: 13px;
+  color: var(--color-text);
+  background: #FFFFFF;
+  border: 1.5px solid #9B9BB0;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-input:hover:not(:disabled):not(:focus) {
+  border-color: #7E7E96;
+}
+
+.form-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(105, 65, 217, 0.14);
+}
+
+.form-input::placeholder {
+  color: #A0A0B8;
+}
+
+/* Search field with leading icon — padding must beat .form-input shorthand */
+.search-input.form-input {
+  padding-left: 40px;
+  padding-right: 36px;
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--color-text);
+  background: #FFFFFF;
+  border: 1.5px solid #9B9BB0;
+  border-radius: 8px;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-textarea:hover:not(:disabled):not(:focus) {
+  border-color: #7E7E96;
+}
+
+.form-textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(105, 65, 217, 0.14);
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.form-error {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--color-danger);
+}
+
+.form-helper {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+/* Quill rich text — match CRM form look */
+.rich-text-editor .ql-toolbar.ql-snow {
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-muted);
+  padding: 8px 10px;
+}
+
+/* Table / section labels — darker text only (not backgrounds) */
+table thead th {
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+.rich-text-editor .ql-container.ql-snow {
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  min-height: 180px;
+}
+.rich-text-editor .ql-editor {
+  min-height: 180px;
+  line-height: 1.55;
+  color: var(--color-text);
+}
+.rich-text-editor .ql-editor.ql-blank::before {
+  color: var(--color-text-secondary);
+  font-style: normal;
+}
+.prose-terms {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+.prose-terms h1,
+.prose-terms h2,
+.prose-terms h3 {
+  font-weight: 600;
+  margin: 0.75em 0 0.35em;
+}
+.prose-terms p {
+  margin: 0.4em 0;
+}
+.prose-terms ul,
+.prose-terms ol {
+  padding-left: 1.25rem;
+  margin: 0.4em 0;
+}
+.prose-terms a {
+  color: var(--color-primary);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
