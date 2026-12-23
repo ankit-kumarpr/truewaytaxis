@@ -17,7 +17,7 @@ export const NAVIGATION = [
   {
     label: 'Leads',
     icon: CalendarDays,
-    permissions: ['leads.view', 'feedback_types.view'],
+    permissions: ['leads.view'],
     children: [
       { to: '/leads', label: 'All Leads', icon: CalendarDays, permissions: ['leads.view'] },
       {
@@ -32,19 +32,7 @@ export const NAVIGATION = [
         icon: FileText,
         permissions: ['leads.view'],
       },
-      {
-        to: '/feedback-types',
-        label: 'Feedback Types',
-        icon: MessageSquare,
-        permissions: ['feedback_types.view'],
-      },
     ],
-  },
-  {
-    to: '/feedback',
-    label: 'Complete Feedback',
-    icon: MessageSquare,
-    permissions: ['leads.view', 'leads.feedback'],
   },
   {
     label: 'Booking',
@@ -91,6 +79,25 @@ export const NAVIGATION = [
     ],
   },
   { to: '/drivers', label: 'Driver', icon: UserCheck, permissions: ['drivers.view'] },
+  {
+    label: 'Feedback',
+    icon: MessageSquare,
+    permissions: ['leads.view', 'leads.feedback', 'feedback_types.view'],
+    children: [
+      {
+        to: '/feedback',
+        label: 'Complete Feedback',
+        icon: MessageSquare,
+        permissions: ['leads.view', 'leads.feedback'],
+      },
+      {
+        to: '/feedback-types',
+        label: 'Feedback Types',
+        icon: MessageSquare,
+        permissions: ['feedback_types.view'],
+      },
+    ],
+  },
   {
     to: '/trip-types',
     label: 'Trip Types',
